@@ -1,0 +1,62 @@
+# Self-Employed and Business Owners
+
+> General information, not advice. Incorporation and salary/dividend planning are highly situation-specific; work with an accountant. Confirm current rates and limits on canada.ca.
+
+## Sole proprietors (unincorporated)
+Business income is reported on your personal return (T2125) and taxed at personal marginal rates (see [tax brackets](01-tax-brackets.md)).
+
+- **Deduct reasonable business expenses:** advertising, supplies, professional fees, software, insurance, interest and bank charges, and meals (generally 50%).
+- **Home office:** the business-use portion of rent/mortgage interest, utilities, and property tax, limited to business income, and cannot create a loss.
+- **Vehicle:** deduct the business-use percentage of costs; keep a mileage log. Capital cost allowance (CCA) limits apply to passenger vehicles.
+- **Capital cost allowance:** deduct the cost of equipment over time at prescribed rates; selling an asset above its remaining tax value can trigger recapture.
+- **Pay family members** a reasonable wage for actual work done.
+- **Instalments:** if you owe above the CRA threshold, you must pay quarterly instalments or face interest.
+- **CPP:** self-employed people pay both the employee and employer portions; half is a deduction and half a credit.
+- **RRSP room:** self-employment income creates RRSP room (18% of earned income, up to the annual maximum). See [RRSP](02-rrsp.md).
+- **GST/HST:** register once taxable supplies exceed $30,000 over four consecutive quarters; claim input tax credits on business purchases.
+- **Filing:** the return is due June 15, but any balance owing is still due April 30.
+
+## Incorporating
+A corporation is a separate taxpayer. Active business income is taxed at corporate rates, then again in your hands when you take it out.
+
+### Potential benefits
+- **Tax deferral:** the small business deduction (SBD) gives a low corporate rate on the first $500,000 of active business income for a Canadian-controlled private corporation (CCPC). Income left in the corporation is taxed at the low corporate rate until paid out. Provincial corporate rates vary; check Alberta's.
+- **Control over timing and amount** of personal income.
+- **Lifetime capital gains exemption (LCGE)** on qualified small business corporation shares (about $1.275 million for 2026 per CRA). Requires meeting holding period and asset tests.
+- **Income splitting** with family shareholders is limited by the TOSI rules.
+- **Limited liability** (a non-tax benefit).
+
+### Costs and drawbacks
+- Accounting, legal, and annual filing costs.
+- Corporate and personal returns, with payroll remittances if you pay a salary.
+- **Personal services business** rules can deny deductions if you would be an employee in substance.
+- **Passive income grind:** the SBD is reduced if the corporation's investment income exceeds the threshold (about $50,000 a year), and eliminated at higher amounts.
+- Losses stay inside the corporation.
+
+## Salary vs. dividends
+| | Salary | Dividends |
+|---|---|---|
+| Corporate deduction | Yes | No |
+| Creates RRSP room | Yes | No |
+| CPP contributions | Yes | No |
+| Personal tax treatment | Fully taxable | Gross-up and dividend tax credit |
+| Payroll remittances | Required | Not required |
+
+- The right mix depends on your income needs, CPP and RRSP goals, province, and corporate rate. **Integration** aims for roughly equal total tax either way, but it isn't exact, especially above the SBD limit and for investment income.
+- Consider a salary at least enough to maximize RRSP room and CPP if you want them, and to support mortgage applications.
+- **Pay yourself in low-income years** to use lower brackets.
+
+## Other planning ideas
+- **Holding company:** pass-through of dividends between corporations tax-free (connected corporations), protecting assets and enabling creditor-proofing.
+- **Corporate-owned investments:** retained earnings invested in the corporation are subject to higher passive rates and the passive income grind; compare against personal RRSP/TFSA investing.
+- **Shareholder loans:** withdrawing money as a loan must be repaid within one year after the corporation's year-end or it is included in income; interest-free or low-interest loans can create a taxable benefit.
+- **Capital dividend account (CDA):** tax-free dividends from the untaxed half of capital gains and certain life insurance proceeds.
+- **Individual Pension Plan (IPP):** a defined benefit plan for owner-managers, often 40+ and with higher income.
+- **Retirement compensation arrangement (RCA)** and **health spending accounts:** specialized.
+- **Exit planning:** sale of shares (LCGE) vs. assets, and succession to family.
+
+## Housekeeping
+- Keep receipts and logs for **six years**.
+- Separate business and personal bank accounts.
+- Track shareholder loan balances and payroll deadlines.
+- Review structure each year or when income changes materially.

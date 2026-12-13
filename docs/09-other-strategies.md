@@ -6,7 +6,7 @@
 - **Spousal RRSP** and **pension income splitting** (eligible pension income, including RRIF at 65+): move income to the lower-bracket spouse.
 - **Prescribed-rate loans** to a spouse or family trust (see [debt strategies](06-debt-strategies.md)).
 - **CPP sharing** between spouses in retirement.
-- **Paying family members** a reasonable salary in a family business (must be for real work).
+- **Paying family members** a reasonable salary in a family business (must be for real work); see [self-employed and business owners](08-self-employed-business.md).
 - **Tax on split income (TOSI)** limits splitting with adult children and spouses through private corporations; check exceptions.
 
 ## Deductions and credits often missed
@@ -35,13 +35,6 @@
 - **Convert to a RRIF** at the time that smooths income; use the younger spouse's age for lower minimums.
 - **Keep TFSA for later** because withdrawals don't count as income.
 - **Annuities** from a registered plan can qualify for pension splitting before 65.
-
-## Self-employed and business owners
-- **Deduct business expenses:** home office, vehicle (keep a log), supplies, professional fees.
-- **Capital cost allowance (CCA)** on equipment and vehicles.
-- **Incorporation:** deferral of tax on retained earnings, the small business deduction, salary vs. dividend mix, and corporate-owned investments. Complexity and passive income rules apply, and a professional is essential.
-- **Pay yourself** to create RRSP room if you take mostly dividends.
-- **GST/HST** input tax credits.
 
 ## Real estate
 - **Principal residence exemption:** gains on your primary home are tax-free if properly designated. Report the sale on your return.
