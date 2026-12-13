@@ -7,7 +7,7 @@
 - **Prescribed-rate loans** to a spouse or family trust (see [debt strategies](06-debt-strategies.md)).
 - **CPP sharing** between spouses in retirement.
 - **Paying family members** a reasonable salary in a family business (must be for real work); see [self-employed and business owners](08-self-employed-business.md).
-- **Tax on split income (TOSI)** limits splitting with adult children and spouses through private corporations; check exceptions.
+- **[Tax on split income (TOSI)](08-self-employed-business.md#tax-on-split-income-tosi)** limits splitting with adult children and spouses through private corporations; check exceptions.
 
 ## Deductions and credits often missed
 - **Childcare expenses:** deductible, generally by the lower-income spouse.

@@ -35,7 +35,7 @@ A corporation is a separate taxpayer. Active business income is taxed at corpora
 - **Tax deferral:** the small business deduction (SBD) gives a low corporate rate on the first $500,000 of active business income for a Canadian-controlled private corporation (CCPC). Income left in the corporation is taxed at the low corporate rate until paid out. Provincial corporate rates vary; check Alberta's.
 - **Control over timing and amount** of personal income.
 - **Lifetime capital gains exemption (LCGE)** on qualified small business corporation shares (about $1.275 million for 2026 per CRA). Requires meeting holding period and asset tests.
-- **Income splitting** with family shareholders is limited by the TOSI rules.
+- **Income splitting** with family shareholders is limited by the [TOSI rules](#tax-on-split-income-tosi).
 - **Limited liability** (a non-tax benefit).
 
 ### Costs and drawbacks
