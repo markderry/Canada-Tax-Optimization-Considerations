@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Canada Income Structure Planner (Alberta, 2026)</title>
+  <meta name="description" content="Compare after-tax results for employees, sole proprietors and owner-managed corporations in Alberta for the 2026 tax year." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Calculators"><a href="index.html" aria-current="page">Income structure planner</a> <a href="debt-strategy.html">Debt strategy planner</a> <a href="benefits.html">Government benefits planner</a></nav>
+    <h1>Income Structure Planner</h1>
+    <p>Alberta &middot; 2026 tax year &middot; employee vs. sole proprietor vs. corporation</p>
+    <p class="disclaimer">Educational estimate only, not tax advice. See <a href="https://github.com/markderry/Canada-Tax-Optimization-Considerations/blob/main/docs/10-planner-assumptions.md">assumptions</a>.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="inputs-h">
+      <h2 id="inputs-h">Scenario</h2>
+      <form id="inputs" autocomplete="off">
+        <label>Pre-tax income available to you
+          <span class="hint">Employee: total cost to employer. Sole proprietor: net business income. Corporation: profit before owner pay.</span>
+          <input type="number" id="pool" min="0" step="1000" value="150000" />
+        </label>
+        <label>Corporation: custom owner salary
+          <input type="number" id="salary" min="0" step="1000" value="40000" />
+        </label>
+        <label><span>Corporation: share of after-tax profit paid as dividends (<output id="payoutOut">100</output>%)</span>
+          <input type="range" id="payout" min="0" max="100" step="5" value="100" />
+        </label>
+        <label class="check">
+          <input type="checkbox" id="ei" />
+          Owner salary is EI-insurable (usually not, if you own more than 40% of the shares)
+        </label>
+        <div class="actions">
+          <input type="text" id="scenarioName" placeholder="Scenario name" aria-label="Scenario name" />
+          <button type="button" id="save">Save scenario</button>
+          <button type="button" id="share">Copy share link</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="results-h">
+      <h2 id="results-h">Results</h2>
+      <div class="table-wrap"><table id="results"></table></div>
+      <p class="hint">Highlighted column has the highest <strong>after-tax value</strong>: net cash plus retained corporate cash, less the personal tax that would be due if the retained profit were paid out as dividends (an estimate, so deferral is not counted as savings). A lower total tax from skipping salary also means less CPP pension and RRSP room.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="chart-h">
+      <h2 id="chart-h">Total tax rate by income level</h2>
+      <div id="chart" role="img" aria-label="Line chart of total tax as a percentage of pre-tax income for each structure"></div>
+      <ul id="legend" class="legend"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="saved-h">
+      <h2 id="saved-h">Saved scenarios</h2>
+      <p class="hint">Net cash after all tax, by structure. Stored in this browser only.</p>
+      <div class="table-wrap"><table id="saved"></table></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Figures: CRA 2026 federal brackets and indexation, Alberta 2026 rates, CPP/EI 2026, 11% / 23% Alberta CCPC rates. Ignores the passive-income grind, provincial/federal benefit clawbacks, AMT and other income.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
