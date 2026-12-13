@@ -62,3 +62,12 @@ tr.total td, tr.total th { font-weight: 700; }
 #chart svg { width: 100%; height: auto; display: block; }
 .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; padding: 0; margin: .5rem 0 0; font-size: .9rem; }
 .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: .35rem; vertical-align: -1px; }
+
+[hidden] { display: none !important; }
+select { padding: .5rem; font: inherit; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+input[type="number"] { width: 100%; }
+.nav { display: flex; gap: 1rem; margin-bottom: .75rem; font-size: .95rem; }
+.nav a[aria-current="page"] { color: var(--text); font-weight: 600; text-decoration: none; }
+.verdict { padding: .6rem .8rem; border-radius: 6px; font-weight: 600; margin: 0 0 .75rem; }
+.verdict.good { background: var(--best); }
+.verdict.bad { background: #ffebe9; }

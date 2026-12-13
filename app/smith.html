@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smith Manoeuvre &amp; Investment Loan Simulator (Alberta, 2026)</title>
+  <meta name="description" content="Simulate the Smith Manoeuvre or a non-registered investment loan, with Alberta 2026 tax on interest deductions, dividends and capital gains." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="nav"><a href="index.html">Income structure planner</a> <a href="smith.html" aria-current="page">Smith Manoeuvre simulator</a></nav>
+    <h1>Smith Manoeuvre &amp; Investment Loan Simulator</h1>
+    <p>Alberta &middot; 2026 tax rates &middot; compares leveraging against simply paying down debt</p>
+    <p class="disclaimer">Educational estimate only, not tax advice. Leverage can lose money. See <a href="https://github.com/markderry/Canada-Tax-Optimization-Considerations/blob/main/docs/11-smith-manoeuvre-model.md">assumptions</a> and <a href="https://github.com/markderry/Canada-Tax-Optimization-Considerations/blob/main/docs/06-debt-strategies.md">the strategy guide</a>.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="inputs-h">
+      <h2 id="inputs-h">Scenario</h2>
+      <form id="inputs" autocomplete="off">
+        <label>Strategy
+          <select id="mode">
+            <option value="smith">Smith Manoeuvre (re-advanceable mortgage)</option>
+            <option value="loan">Lump-sum non-registered investment loan</option>
+          </select>
+        </label>
+        <label>Taxable income before the strategy
+          <input type="number" id="income" min="0" step="5000" />
+        </label>
+        <label data-mode="smith">Mortgage balance
+          <input type="number" id="mortgage" min="0" step="10000" />
+        </label>
+        <label data-mode="smith">Mortgage rate (%)
+          <input type="number" id="mortgageRate" min="0" max="20" step="0.05" />
+        </label>
+        <label data-mode="smith">Amortization (years)
+          <input type="number" id="amortYears" min="1" max="40" step="1" />
+        </label>
+        <label data-mode="loan">Loan amount invested
+          <input type="number" id="loanAmount" min="0" step="10000" />
+        </label>
+        <label>HELOC / loan rate (%)
+          <input type="number" id="helocRate" min="0" max="20" step="0.05" />
+        </label>
+        <label>Expected total return (%)
+          <span class="hint">Dividends plus growth, per year.</span>
+          <input type="number" id="totalReturn" min="-20" max="30" step="0.5" />
+        </label>
+        <label>Eligible dividend yield (%)
+          <span class="hint">Part of the return paid as taxable dividends, reinvested.</span>
+          <input type="number" id="dividendYield" min="0" max="15" step="0.25" />
+        </label>
+        <label>Years
+          <input type="number" id="years" min="1" max="40" step="1" />
+        </label>
+        <label class="check">
+          <input type="checkbox" id="applyRefund" />
+          <span id="refundLabel">Use each tax refund to pay down the mortgage (and re-borrow it to invest)</span>
+        </label>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="summary-h">
+      <h2 id="summary-h">Summary</h2>
+      <p id="verdict" class="verdict"></p>
+      <div class="table-wrap"><table id="summary"></table></div>
+    </section>
+
+    <section class="panel" aria-labelledby="chart-h">
+      <h2 id="chart-h">Net advantage over time</h2>
+      <p class="hint">Net advantage = after-tax portfolio (as if sold that year) minus all debt, compared with using the same cash to pay down the mortgage. Below zero, leverage is losing.</p>
+      <div id="chart" role="img" aria-label="Line chart of net advantage, portfolio value and HELOC balance by year"></div>
+      <ul id="legend" class="legend"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="sens-h">
+      <h2 id="sens-h">What if returns are different?</h2>
+      <p class="hint">Net advantage at the end of the horizon for different total returns, holding the dividend yield fixed.</p>
+      <div class="table-wrap"><table id="sensitivity"></table></div>
+    </section>
+
+    <section class="panel" aria-labelledby="years-h">
+      <h2 id="years-h">Year by year</h2>
+      <div class="table-wrap"><table id="yearly"></table></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Assumes the loan is used only to earn eligible dividends and growth, interest is paid from cash flow, income is constant, rates are fixed, and the portfolio is sold in the final year. Ignores fees, inflation, rate changes, home price changes, margin calls and CRA reassessment risk.</p>
+  </footer>
+
+  <script type="module" src="js/smith-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+// Smith Manoeuvre / non-registered investment loan simulator (Alberta, 2026 tax rates).
+// Monthly debt mechanics, annual tax settlement. See docs/11-smith-manoeuvre-model.md.
+import { personalTax } from './engine.js';
+
+export const DEFAULTS = {
+  mode: 'smith', // 'smith' | 'loan'
+  income: 120000, // taxable income before the strategy
+  mortgage: 400000,
+  mortgageRate: 0.045,
+  amortYears: 25,
+  loanAmount: 100000, // lump-sum investment loan (loan mode)
+  helocRate: 0.055,
+  dividendYield: 0.03, // eligible dividends, reinvested
+  totalReturn: 0.07, // dividend yield + capital growth
+  years: 20,
+  applyRefund: true, // use the tax refund to pay down the mortgage (Smith) or loan
+};
+
+export function monthlyPayment(balance, annualRate, years) {
+  const r = annualRate / 12;
+  const n = years * 12;
+  if (balance <= 0) return 0;
+  return r === 0 ? balance / n : (balance * r) / (1 - (1 + r) ** -n);
+}
+
+export function marginalRate(income) {
+  const step = 100;
+  return (personalTax({ income: income + step }).total - personalTax({ income }).total) / step;
+}
+
+function liquidationTax(income, value, basis) {
+  const gain = Math.max(value - basis, 0);
+  return personalTax({ income: income + gain / 2 }).total - personalTax({ income }).total;
+}
+
+export function simulate(input = {}) {
+  const p = { ...DEFAULTS, ...input };
+  const smith = p.mode === 'smith';
+  const growthRate = p.totalReturn - p.dividendYield;
+  const baseTax = personalTax({ income: p.income }).total;
+
+  let mortB = smith ? p.mortgage : 0; // mortgage with the strategy
+  let mortA = smith ? p.mortgage : 0; // mortgage if all spare cash just pays it down
+  let heloc = smith ? 0 : p.loanAmount;
+  let value = smith ? 0 : p.loanAmount;
+  let basis = value;
+  let cumOop = 0; // out-of-pocket cash (loan mode)
+  let surplusA = 0; // cash the no-strategy path saves after its mortgage is paid off
+  let cashKept = 0; // refunds not reinvested
+  let cumInterest = 0;
+  let cumRefund = 0;
+  const payment = monthlyPayment(smith ? p.mortgage : 0, p.mortgageRate, p.amortYears);
+  const rows = [];
+
+  for (let year = 1; year <= p.years; year++) {
+    const startValue = value;
+    let contrib = 0;
+    let interestYear = 0;
+    let oopYear = 0;
+
+    for (let m = 0; m < 12; m++) {
+      const helocInterest = (heloc * p.helocRate) / 12;
+      interestYear += helocInterest;
+      oopYear += helocInterest;
+
+      if (smith) {
+        const principalB = Math.min(Math.max(payment - (mortB * p.mortgageRate) / 12, 0), mortB);
+        mortB -= principalB;
+        heloc += principalB;
+        value += principalB;
+        basis += principalB;
+        contrib += principalB;
+
+        const interestA = (mortA * p.mortgageRate) / 12;
+        const dueA = payment + helocInterest - interestA;
+        const principalA = Math.min(Math.max(dueA, 0), mortA);
+        mortA -= principalA;
+        surplusA += dueA - principalA; // cash freed once the mortgage is gone
+      }
+    }
+
+    const base = startValue + contrib / 2;
+    const dividends = base * p.dividendYield;
+    const growth = base * growthRate;
+    value += dividends + growth;
+    basis += dividends;
+
+    const withTax = personalTax({
+      income: p.income - interestYear,
+      eligibleDividends: dividends,
+    }).total;
+    const benefit = baseTax - withTax; // >0 refund, <0 extra tax bill
+    cumInterest += interestYear;
+
+    if (benefit >= 0) {
+      cumRefund += benefit;
+      if (!p.applyRefund) {
+        cashKept += benefit;
+      } else if (smith) {
+        mortB = Math.max(mortB - benefit, 0);
+        heloc += benefit;
+        value += benefit;
+        basis += benefit;
+      } else {
+        heloc = Math.max(heloc - benefit, 0);
+      }
+    } else {
+      oopYear += -benefit;
+      if (smith) mortA = Math.max(mortA + benefit, 0);
+    }
+    if (!smith) cumOop += oopYear;
+
+    const liqTax = liquidationTax(p.income, value, basis);
+    const portfolioAfterTax = value - liqTax;
+    const netAdvantage =
+      portfolioAfterTax - heloc - mortB + mortA + cashKept - surplusA - (smith ? 0 : cumOop);
+
+    rows.push({
+      year,
+      mortgageWith: mortB,
+      mortgageWithout: mortA,
+      heloc,
+      portfolio: value,
+      basis,
+      interest: interestYear,
+      dividends,
+      benefit,
+      liquidationTax: liqTax,
+      portfolioAfterTax,
+      netAdvantage,
+    });
+  }
+
+  const last = rows[rows.length - 1];
+  const marginal = marginalRate(p.income);
+  return {
+    params: p,
+    rows,
+    final: last,
+    cumInterest,
+    cumRefund,
+    marginal,
+    afterTaxCostRate: p.helocRate * (1 - marginal),
+  };
+}
+
+/** Net advantage at the horizon for a range of total returns, holding the dividend yield fixed. */
+export function returnSensitivity(input, returns) {
+  return returns.map((r) => ({
+    totalReturn: r,
+    netAdvantage: simulate({ ...input, totalReturn: r }).final.netAdvantage,
+  }));
+}
