@@ -1,6 +1,6 @@
 # Smith Manoeuvre and Investment Loan Model
 
-The [debt strategy planner](../app/smith.html) compares leveraging with paying down debt, using Alberta 2026 tax rates. The same personal tax engine as the [income structure planner](10-planner-assumptions.md) calculates the tax. This is an educational model, not tax advice.
+The [debt strategy planner](../app/debt-strategy.html) compares leveraging with paying down debt, using Alberta 2026 tax rates. The same personal tax engine as the [income structure planner](10-planner-assumptions.md) calculates the tax. This is an educational model, not tax advice.
 
 ## What it compares
 

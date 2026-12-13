@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { simulate, monthlyPayment, marginalRate, returnSensitivity, DEFAULTS } from '../app/js/smith.js';
+import { simulate, monthlyPayment, marginalRate, returnSensitivity, DEFAULTS } from '../app/js/debt-strategy.js';
 
 const near = (a, b, tol = 0.01) => assert.ok(Math.abs(a - b) <= tol, `${a} vs ${b}`);
 

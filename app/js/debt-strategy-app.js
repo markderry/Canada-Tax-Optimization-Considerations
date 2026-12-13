@@ -1,4 +1,4 @@
-import { simulate, returnSensitivity, DEFAULTS } from './smith.js';
+import { simulate, returnSensitivity, DEFAULTS } from './debt-strategy.js';
 import { renderLineChart } from './chart.js';
 
 const $ = (id) => document.getElementById(id);
