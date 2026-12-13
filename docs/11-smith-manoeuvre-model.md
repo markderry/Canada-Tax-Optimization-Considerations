@@ -38,7 +38,7 @@ Positive means leverage beat the alternative.
 - Interest is paid from cash flow, not added to the HELOC.
 - Dividends and growth are credited at the end of each year on the average balance.
 - No fees, inflation, home-price changes, margin calls, HELOC limits (a re-advanceable HELOC is limited to 65% of the home value) or interest-rate changes.
-- No tax on mortgage-free cash, no TOSI, no capital loss use, and no effect on income-tested benefits.
+- Capital losses have no tax benefit in the model, and income-tested benefits are not affected.
 - Interest is assumed deductible because the borrowed money is used to earn income. CRA requires a reasonable expectation of income, direct tracing and records. A growth-only investment may not qualify.
 
 See [debt strategies](06-debt-strategies.md) for the rules and risks in plain terms.
