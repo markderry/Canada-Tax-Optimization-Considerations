@@ -91,6 +91,7 @@ function finish(name, pool, parts) {
   const corp = parts.corporateTax || 0;
   const personal = parts.personalTax;
   const totalTax = corp + payroll + personal;
+  const deferredTax = parts.deferredTax || 0;
   return {
     name,
     pool,
@@ -100,9 +101,11 @@ function finish(name, pool, parts) {
     personalTax: personal,
     payrollTax: payroll,
     totalTax,
-    effectiveRate: pool > 0 ? totalTax / pool : 0,
+    deferredTax,
+    effectiveRate: pool > 0 ? (totalTax + deferredTax) / pool : 0,
     netCash: parts.netCash,
     retained: parts.retained || 0,
+    afterTaxValue: parts.netCash + (parts.retained || 0) - deferredTax,
     rrspRoom: rrspRoom(parts.earned || 0),
     note: parts.note || '',
   };
@@ -179,13 +182,19 @@ export function corporation(pool, { salary = 0, payout = 1, eiInsurable = false,
   const nonEligible = Math.min(dividends, corp.afterTaxSmall);
   const eligible = dividends - nonEligible;
 
-  const tax = personalTax({
-    income: w,
-    eligibleDividends: eligible,
-    nonEligibleDividends: nonEligible,
-    deductions: cpp.enhanced + cpp.cpp2,
-    creditable: cpp.base + eiEmployee + (w > 0 ? Math.min(FEDERAL.canadaEmploymentAmount, w) : 0),
-  });
+  const taxOn = (div) => {
+    const ne = Math.min(div, corp.afterTaxSmall);
+    return personalTax({
+      income: w,
+      eligibleDividends: div - ne,
+      nonEligibleDividends: ne,
+      deductions: cpp.enhanced + cpp.cpp2,
+      creditable: cpp.base + eiEmployee + (w > 0 ? Math.min(FEDERAL.canadaEmploymentAmount, w) : 0),
+    });
+  };
+  const tax = taxOn(dividends);
+  // Personal tax that would be due if the retained profit were also paid out this year.
+  const deferredTax = Math.max(taxOn(afterTax).total - tax.total, 0);
   const payroll = cpp.total * 2 + eiEmployee + eiEmployer;
   return finish(label || 'Corporation', pool, {
     salary: w,
@@ -195,8 +204,9 @@ export function corporation(pool, { salary = 0, payout = 1, eiInsurable = false,
     payroll,
     netCash: w - cpp.total - eiEmployee + dividends - tax.total,
     retained: afterTax - dividends,
+    deferredTax,
     earned: w,
-    note: 'Retained funds are taxed personally only when later paid out.',
+    note: 'Retained profit is taxed personally only when paid out; the deferred tax is an estimate.',
   });
 }
 
@@ -204,7 +214,7 @@ export function corporationOptimized(pool, { payout = 1, eiInsurable = false } =
   const maxSalary = salaryForCost(pool, { ei: eiInsurable });
   const score = (s) => {
     const r = corporation(pool, { salary: s, payout, eiInsurable });
-    return r.netCash + r.retained;
+    return r.afterTaxValue;
   };
   let best = 0;
   let bestScore = -Infinity;

@@ -13,7 +13,7 @@ All structures start from the same pre-tax pool of money:
 | Sole proprietor | Net business income | Pays both halves of CPP (half is a deduction, half a credit); no EI. |
 | Corporation | Profit before owner pay | Owner salary (deductible, with employer CPP) plus dividends from after-tax profit. Several salary strategies are shown, including a tax-minimizing search. |
 
-Results show net cash, **retained corporate cash** and total tax; net + retained + total tax always equals the pool. Retained cash is taxed personally only when paid out, so a payout below 100% shows deferral, not savings.
+Results show net cash, **retained corporate cash**, total tax this year and an estimate of the **deferred personal tax** on retained cash (the extra tax if it were also paid out as dividends this year). Net + retained + total tax always equals the pool. The tax rate and the highlighted best column use the after-tax value (net cash + retained - deferred tax), so a payout below 100% shows deferral, not savings.
 
 ## 2026 inputs
 - **Federal brackets and credits:** 14% / 20.5% / 26% / 29% / 33%, basic personal amount $16,452 phasing to $14,829 (CRA).

@@ -43,15 +43,17 @@ const ROWS = [
   ['Corporate tax', (r) => money.format(r.corporateTax)],
   ['Personal income tax', (r) => money.format(r.personalTax)],
   ['CPP / EI (employee + employer)', (r) => money.format(r.payrollTax)],
-  ['Total tax', (r) => money.format(r.totalTax), 'total'],
-  ['Total tax rate', (r) => pct(r.effectiveRate)],
+  ['Total tax this year', (r) => money.format(r.totalTax), 'total'],
   ['Net cash to you', (r) => money.format(r.netCash), 'total'],
-  ['Retained in corporation', (r) => money.format(r.retained)],
+  ['Retained in corporation (pre-tax)', (r) => money.format(r.retained)],
+  ['Deferred personal tax on retained (est.)', (r) => money.format(r.deferredTax)],
+  ['Total tax rate incl. deferred tax', (r) => pct(r.effectiveRate)],
+  ['After-tax value (net cash + retained - deferred tax)', (r) => money.format(r.afterTaxValue), 'total'],
   ['RRSP room created (18% of salary)', (r) => money.format(r.rrspRoom)],
 ];
 
 function renderResults(results) {
-  const best = results.reduce((a, b) => (b.netCash + b.retained > a.netCash + a.retained ? b : a));
+  const best = results.reduce((a, b) => (b.afterTaxValue > a.afterTaxValue ? b : a));
   const table = $('results');
   const head = document.createElement('thead');
   const hr = document.createElement('tr');
@@ -130,10 +132,10 @@ function renderSaved() {
   const body = document.createElement('tbody');
   list.forEach((sc, idx) => {
     const results = compareAll(sc.pool, opts(sc));
-    const top = Math.max(...results.map((r) => r.netCash + r.retained));
+    const top = Math.max(...results.map((r) => r.afterTaxValue));
     const tr = document.createElement('tr');
     tr.append(cell('th', sc.name), cell('td', money.format(sc.pool)));
-    for (const r of results) tr.append(cell('td', money.format(r.netCash), r.netCash + r.retained === top ? 'best' : ''));
+    for (const r of results) tr.append(cell('td', money.format(r.netCash), r.afterTaxValue === top ? 'best' : ''));
     const actions = document.createElement('td');
     const load = cell('button', 'Load', 'link');
     load.type = 'button';

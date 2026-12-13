@@ -92,3 +92,14 @@ test('Alberta and federal data are in ascending bracket order', () => {
     for (let i = 1; i < brackets.length; i++) assert.ok(brackets[i][0] > brackets[i - 1][0]);
   }
 });
+
+test('retained profit carries deferred personal tax, so a low payout is not a free lunch', () => {
+  const pool = 250000;
+  const full = corporation(pool, { salary: 3500, payout: 1 });
+  const none = corporation(pool, { salary: 3500, payout: 0 });
+  assert.equal(full.deferredTax, 0);
+  assert.ok(none.deferredTax > 0);
+  assert.ok(none.effectiveRate > 0.3);
+  // Paying everything out later costs the same personal tax as paying it out now.
+  near(none.afterTaxValue, full.afterTaxValue, 0.05);
+});
