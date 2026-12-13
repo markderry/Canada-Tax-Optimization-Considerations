@@ -106,6 +106,8 @@ function finish(name, pool, parts) {
     netCash: parts.netCash,
     retained: parts.retained || 0,
     afterTaxValue: parts.netCash + (parts.retained || 0) - deferredTax,
+    netIncome: parts.netIncome || 0,
+    earnedIncome: parts.earned || 0,
     rrspRoom: rrspRoom(parts.earned || 0),
     note: parts.note || '',
   };
@@ -139,6 +141,7 @@ export function employee(pool) {
     personalTax: tax.total,
     payroll,
     netCash: salary - cpp.total - ei - tax.total,
+    netIncome: salary - cpp.enhanced - cpp.cpp2,
     earned: salary,
     note: 'Employer cost is the budget; salary is reduced by employer CPP/EI.',
   });
@@ -157,6 +160,7 @@ export function soleProprietor(pool) {
     personalTax: tax.total,
     payroll: total,
     netCash: pool - total - tax.total,
+    netIncome: pool - (total - cpp.base),
     earned: pool,
     note: 'Pays both halves of CPP; no EI unless opted in.',
   });
@@ -205,6 +209,8 @@ export function corporation(pool, { salary = 0, payout = 1, eiInsurable = false,
     netCash: w - cpp.total - eiEmployee + dividends - tax.total,
     retained: afterTax - dividends,
     deferredTax,
+    netIncome:
+      w - cpp.enhanced - cpp.cpp2 + eligible * (1 + DIVIDENDS.eligible.grossUp) + nonEligible * (1 + DIVIDENDS.nonEligible.grossUp),
     earned: w,
     note: 'Retained profit is taxed personally only when paid out; the deferred tax is an estimate.',
   });

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Government Benefits Planner (Alberta, 2026)</title>
+  <meta name="description" content="See how income structure changes the Canada child benefit, Alberta child and family benefit and GST/HST credit for Alberta families." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Calculators"><a href="index.html">Income structure planner</a> <a href="debt-strategy.html">Debt strategy planner</a> <a href="benefits.html" aria-current="page">Government benefits planner</a></nav>
+    <h1>Government Benefits Planner</h1>
+    <p>Alberta &middot; July 2026 to June 2027 benefit amounts &middot; CCB, ACFB and GST/HST credit by income structure</p>
+    <p class="disclaimer">Educational estimate only, not tax advice. See <a href="https://github.com/markderry/Canada-Tax-Optimization-Considerations/blob/main/docs/12-benefits-model.md">assumptions</a>.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="inputs-h">
+      <h2 id="inputs-h">Household</h2>
+      <form id="inputs" autocomplete="off">
+        <label>Pre-tax income available to you
+          <span class="hint">Same meaning as in the income structure planner.</span>
+          <input type="number" id="pool" min="0" step="1000" value="150000" />
+        </label>
+        <label>Corporation: custom owner salary
+          <input type="number" id="salary" min="0" step="1000" value="40000" />
+        </label>
+        <label><span>Corporation: share of after-tax profit paid as dividends (<output id="payoutOut">100</output>%)</span>
+          <input type="range" id="payout" min="0" max="100" step="5" value="100" />
+        </label>
+        <label>Marital status
+          <select id="couple">
+            <option value="0">Single (or single parent)</option>
+            <option value="1">Married / common-law</option>
+          </select>
+        </label>
+        <label>Spouse's net income
+          <span class="hint">Treated as employment income; ignored if single.</span>
+          <input type="number" id="spouse" min="0" step="1000" value="0" />
+        </label>
+        <label>Children under 6
+          <input type="number" id="under6" min="0" max="8" step="1" value="1" />
+        </label>
+        <label>Children 6 to 17
+          <input type="number" id="age6to17" min="0" max="8" step="1" value="1" />
+        </label>
+        <label class="check">
+          <input type="checkbox" id="ei" />
+          Owner salary is EI-insurable
+        </label>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="results-h">
+      <h2 id="results-h">Benefits by structure</h2>
+      <div class="table-wrap"><table id="results"></table></div>
+      <p class="hint">Benefits are based on <strong>adjusted family net income</strong>. Corporate profit left in the corporation does not count, but dividends are counted at their grossed-up amount (+15% non-eligible, +38% eligible), which can make dividends count for more than the cash you receive. The highlighted column has the highest after-tax value plus benefits.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="chart-h">
+      <h2 id="chart-h">Benefits by family net income</h2>
+      <p class="hint">For the household above, assuming all income is employment income.</p>
+      <div id="chart" role="img" aria-label="Line chart of government benefits by family net income"></div>
+      <ul id="legend" class="legend"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Amounts are the July 2026 to June 2027 benefit year (based on 2025 income) used as a proxy for 2026 income. Ignores the disability supplements, shared custody, Canada workers benefit, other provincial programs and clawbacks of other credits.</p>
+  </footer>
+
+  <script type="module" src="js/benefits-app.js"></script>
+</body>
+</html>
