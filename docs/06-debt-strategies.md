@@ -17,7 +17,7 @@ Key points:
 Use a re-advanceable (readvanceable) mortgage / HELOC: as principal is paid down, borrow the freed-up room to invest in a non-registered account. The mortgage interest stays non-deductible, but HELOC interest on the investment loan is deductible, and refunds can be applied to the mortgage.
 - Needs strong discipline and risk tolerance, and a lender offering the product.
 - Investments must be income-producing (e.g., dividend stocks, income funds).
-- Model it with the [Smith Manoeuvre simulator](../app/smith.html) (also covers lump-sum investment loans); methodology in [docs/11](11-smith-manoeuvre-model.md).
+- Model it with the [Debt strategy planner](../app/smith.html) (also covers lump-sum investment loans); methodology in [docs/11](11-smith-manoeuvre-model.md).
 
 ### 2. RRSP loan
 Borrow to maximize RRSP contribution before the deadline and use the refund to repay. Interest on RRSP loans is **not deductible**, so use only for short term and repay quickly.

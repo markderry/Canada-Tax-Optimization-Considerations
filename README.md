@@ -18,14 +18,14 @@ Reference notes for understanding and reducing personal income tax in Canada.
 | 8 | [Self-employed and business owners](docs/08-self-employed-business.md) | Expenses, incorporation, salary vs. dividends |
 | 9 | [Other strategies](docs/09-other-strategies.md) | Income splitting, credits, investments, retirement, real estate, estate |
 | 10 | [Planner assumptions](docs/10-planner-assumptions.md) | How the income structure planner works and what it simplifies |
-| 11 | [Smith Manoeuvre model](docs/11-smith-manoeuvre-model.md) | How the Smith Manoeuvre / investment loan simulator works and what it simplifies |
+| 11 | [Smith Manoeuvre model](docs/11-smith-manoeuvre-model.md) | How the Smith Manoeuvre / debt strategy planner works and what it simplifies |
 
 ## Income Structure Planner
 
 Interactive calculators in [`app/`](app) for Alberta (2026):
 
 - **Income structure planner** (`index.html`): employee vs. sole proprietor vs. owner-managed corporation.
-- **Smith Manoeuvre simulator** (`smith.html`): a re-advanceable mortgage or lump-sum non-registered investment loan vs. paying down debt. See [strategy guide](docs/06-debt-strategies.md) and [model notes](docs/11-smith-manoeuvre-model.md).
+- **Debt strategy planner** (`smith.html`): a re-advanceable mortgage or lump-sum non-registered investment loan vs. paying down debt. See [strategy guide](docs/06-debt-strategies.md) and [model notes](docs/11-smith-manoeuvre-model.md).
 
 They run entirely in the browser and is deployed to GitHub Pages by `.github/workflows/pages.yml`.
 

@@ -1,4 +1,4 @@
-// Smith Manoeuvre / non-registered investment loan simulator (Alberta, 2026 tax rates).
+// Debt strategy planner engine: Smith Manoeuvre and non-registered investment loans (Alberta, 2026 tax rates).
 // Monthly debt mechanics, annual tax settlement. See docs/11-smith-manoeuvre-model.md.
 import { personalTax } from './engine.js';
 
