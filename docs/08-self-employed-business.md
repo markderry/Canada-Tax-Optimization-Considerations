@@ -20,11 +20,10 @@ Business income is reported on your personal return (T2125) and taxed at persona
 The deduction is generally limited to **50%** of the lesser of the amount actually paid and a reasonable amount (Income Tax Act s. 67.1). Exceptions from CRA's T2125 guidance and the Act:
 
 - **Fully deductible (100%):**
-  - Food, beverages or entertainment you provide as part of your business for compensation (for example, a restaurant or caterer).
-  - A fund-raising event mainly benefiting a registered charity.
-  - An office party or similar event open to all employees at a particular location, limited to **six events per calendar year**; further events are 50%.
-  - Meals for an employee housed at a temporary work camp built to provide meals and accommodation at a construction site, where the employee isn't expected to return home daily.
-- **80%:** food and beverages consumed by a long-haul truck driver during eligible travel.
+    - Food, beverages or entertainment you provide as part of your business for compensation (for example, a restaurant or caterer).
+    - A fund-raising event mainly benefiting a registered charity.
+    - An office party or similar event open to all employees at a particular location, limited to **six events per calendar year**; further events are 50%.
+    - Meals for an employee housed at a temporary work camp built to provide meals and accommodation at a construction site, where the employee isn't expected to return home daily.
 - **Conference fees:** if the fee includes meals and the cost isn't separately identified, a deemed $50 per day is treated as meals (50% deductible) and the rest of the fee is fully deductible.
 
 Check the current wording on the [CRA line 8523 page](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/report-business-income-expenses/completing-form-t2125/line-8523-meals-entertainment-allowable-part-only.html), since temporary measures (such as the 100% restaurant-meal deduction in 2021–2022) have been used before.
@@ -58,6 +57,21 @@ A corporation is a separate taxpayer. Active business income is taxed at corpora
 - The right mix depends on your income needs, CPP and RRSP goals, province, and corporate rate. **Integration** aims for roughly equal total tax either way, but it isn't exact, especially above the SBD limit and for investment income.
 - Consider a salary at least enough to maximize RRSP room and CPP if you want them, and to support mortgage applications.
 - **Pay yourself in low-income years** to use lower brackets.
+
+## Tax on Split Income (TOSI)
+TOSI (Income Tax Act s. 120.4) prevents income sprinkling: certain income received by a family member from a related private business is taxed at the **top federal rate (33%)** with most credits denied, so splitting gains disappear. It applies to adults and minors.
+
+**Income it can apply to:** private-corporation dividends and shareholder benefits, income from related partnerships and trusts, interest on private-corporation debt, and some taxable capital gains on private-company shares.
+
+**Main exclusions (an amount that qualifies is taxed normally):**
+- **Actively engaged (excluded business):** age 18+ and working in the business an average of at least 20 hours a week during the part of the year it operates, or meeting that test in any five prior years (they need not be consecutive). The work must be regular, continuous and substantial.
+- **Excluded shares:** age 25+, holding shares with at least 10% of the votes and value, in a corporation that is not a professional corporation, earned less than 90% of its business income from services, and doesn't derive all or substantially all of its income from another related business.
+- **Reasonable return:** for ages 18+, a return that is reasonable given the work done, capital contributed, risks assumed and prior payments; the test is stricter for ages 18–24 and for capital not contributed by the individual.
+- **Spouse of an owner aged 65+:** the spouse can claim the exclusions that would have applied to the owner.
+- **Gains on qualified small business corporation shares** and certain amounts on death are excluded.
+- **Reasonable salary** for real work is not split income.
+
+Ontario adds its own tax on split income; check your province. Source: [CRA guidance on split income rules for adults](https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/federal-government-budgets/income-sprinkling/guidance-split-income-rules-adults.html). Rules for minors are stricter and not covered here.
 
 ## Other planning ideas
 - **Holding company:** pass-through of dividends between corporations tax-free (connected corporations), protecting assets and enabling creditor-proofing.
