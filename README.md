@@ -23,13 +23,15 @@ Reference notes for understanding and reducing personal income tax in Canada.
 
 ## Income Structure Planner
 
+**Live app: https://markderry.github.io/Canada-Tax-Optimization-Considerations/**
+
 Interactive calculators in [`app/`](app) for Alberta (2026):
 
-- **Income structure planner** (`index.html`): employee vs. sole proprietor vs. owner-managed corporation.
-- **Government benefits planner** (`benefits.html`): shows how each income structure changes the Canada child benefit, Alberta child and family benefit and GST/HST credit. See [model notes](docs/12-benefits-model.md).
-- **Debt strategy planner** (`debt-strategy.html`): a re-advanceable mortgage or lump-sum non-registered investment loan vs. paying down debt. See [strategy guide](docs/06-debt-strategies.md) and [model notes](docs/11-debt-strategy-model.md).
+- **[Income structure planner](https://markderry.github.io/Canada-Tax-Optimization-Considerations/index.html)** (`index.html`): employee vs. sole proprietor vs. owner-managed corporation.
+- **[Government benefits planner](https://markderry.github.io/Canada-Tax-Optimization-Considerations/benefits.html)** (`benefits.html`): shows how each income structure changes the Canada child benefit, Alberta child and family benefit and GST/HST credit. See [model notes](docs/12-benefits-model.md).
+- **[Debt strategy planner](https://markderry.github.io/Canada-Tax-Optimization-Considerations/debt-strategy.html)** (`debt-strategy.html`): a re-advanceable mortgage or lump-sum non-registered investment loan vs. paying down debt. See [strategy guide](docs/06-debt-strategies.md) and [model notes](docs/11-debt-strategy-model.md).
 
-They run entirely in the browser and is deployed to GitHub Pages by `.github/workflows/pages.yml`.
+They run entirely in the browser and are deployed to GitHub Pages by `.github/workflows/pages.yml`.
 
 ```
 npm test    # tax engine tests
