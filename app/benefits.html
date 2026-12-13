@@ -39,12 +39,15 @@
           <span class="hint">Treated as employment income; ignored if single.</span>
           <input type="number" id="spouse" min="0" step="1000" value="0" />
         </label>
-        <label>Children under 6
-          <input type="number" id="under6" min="0" max="8" step="1" value="1" />
-        </label>
-        <label>Children 6 to 17
-          <input type="number" id="age6to17" min="0" max="8" step="1" value="1" />
-        </label>
+        <fieldset class="child-counts">
+          <legend>Children</legend>
+          <label>Under 6
+            <input type="number" id="under6" min="0" max="8" step="1" value="1" />
+          </label>
+          <label>Age 6 to 17
+            <input type="number" id="age6to17" min="0" max="8" step="1" value="1" />
+          </label>
+        </fieldset>
         <label class="check">
           <input type="checkbox" id="ei" />
           Owner salary is EI-insurable
