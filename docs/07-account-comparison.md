@@ -7,7 +7,7 @@
 | Withdrawal tax | Taxable | Tax-free | EAPs taxed to student | Tax-free (qualifying) |
 | Government top-up | None | None | CESG 20% (up to $500/yr) | None |
 | Room restored on withdrawal | No (except HBP/LLP) | Yes, next Jan 1 | N/A | No |
-| Annual limit (2025) | 18% of income, max $32,490 | $7,000 | None ($50,000 lifetime) | $8,000 ($40,000 lifetime) |
+| Annual limit (2026) | 18% of prior-year income, max $33,810 | $7,000 | None ($50,000 lifetime) | $8,000 ($40,000 lifetime) |
 
 ## Suggested priority (general guidance, not advice)
 1. Capture any **employer RRSP/pension match**.

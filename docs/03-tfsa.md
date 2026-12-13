@@ -5,7 +5,7 @@ Contributions are **not deductible**, but growth and withdrawals are **tax-free*
 
 ## Eligibility and room
 - Canadian resident, 18+, with a valid SIN.
-- Annual limit: $7,000 for 2025 and 2026. Cumulative room for someone eligible since 2009 is $102,000 (2025).
+- Annual limit: $7,000 for 2024–2026 (scheduled to be $7,500 for 2027). Cumulative room for someone eligible since 2009 is $109,000 (2026).
 - Withdrawals are added back to room on **January 1 of the next year**; withdrawing and re-contributing in the same year can cause over-contribution (1%/month penalty).
 - Unused room carries forward indefinitely.
 

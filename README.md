@@ -2,7 +2,7 @@
 
 Reference notes for understanding and reducing personal income tax in Canada.
 
-> **Disclaimer:** Educational notes only, not tax or financial advice. Figures are for the **2025 tax year** unless noted and change annually. Verify against [CRA](https://www.canada.ca/en/revenue-agency.html) before acting, and consult a qualified professional.
+> **Disclaimer:** Educational notes only, not tax or financial advice. Figures are for the **2026 tax year** (verified against CRA indexation and rate pages) unless noted and change annually. Verify against [CRA](https://www.canada.ca/en/revenue-agency.html) before acting, and consult a qualified professional.
 
 ## Contents
 

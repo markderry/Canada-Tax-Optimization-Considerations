@@ -4,7 +4,7 @@
 Contributions are **tax-deductible**, growth is **tax-deferred**, and withdrawals are **fully taxable income**. Best when your marginal rate now exceeds your expected rate in retirement.
 
 ## Contribution room
-- 18% of prior-year earned income, up to the annual maximum ($32,490 for 2025; $33,810 for 2026), minus pension adjustments, plus unused carry-forward room.
+- 18% of prior-year earned income, up to the annual maximum ($33,810 for 2026; $32,490 for 2025), minus pension adjustments, plus unused carry-forward room.
 - Room is on your CRA Notice of Assessment / My Account.
 - Over-contribution buffer of $2,000 lifetime; excess beyond that is penalized 1%/month.
 - Contributions end the year you turn 71 (convert to RRIF or annuity by Dec 31 of that year).
