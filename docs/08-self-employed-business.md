@@ -5,7 +5,7 @@
 ## Sole proprietors (unincorporated)
 Business income is reported on your personal return (T2125) and taxed at personal marginal rates (see [tax brackets](01-tax-brackets.md)).
 
-- **Deduct reasonable business expenses:** advertising, supplies, professional fees, software, insurance, interest and bank charges, and meals (generally 50%).
+- **Deduct reasonable business expenses:** advertising, supplies, professional fees, software, insurance, interest and bank charges, and meals (generally only 50% of meals are deductable).
 - **Home office:** the business-use portion of rent/mortgage interest, utilities, and property tax, limited to business income, and cannot create a loss.
 - **Vehicle:** deduct the business-use percentage of costs; keep a mileage log. Capital cost allowance (CCA) limits apply to passenger vehicles.
 - **Capital cost allowance:** deduct the cost of equipment over time at prescribed rates; selling an asset above its remaining tax value can trigger recapture.
