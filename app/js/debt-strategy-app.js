@@ -1,15 +1,15 @@
-import { simulate, returnSensitivity, DEFAULTS } from './debt-strategy.js';
+import { simulate, mortgagePayoff, returnSensitivity, DEFAULTS } from './debt-strategy.js';
 import { renderLineChart } from './chart.js';
 
 const $ = (id) => document.getElementById(id);
 const money = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 });
 const pct = (v, d = 1) => `${(v * 100).toFixed(d)}%`;
 
-const NUMERIC = ['income', 'mortgage', 'loanAmount', 'years'];
+const NUMERIC = ['income', 'mortgage', 'homeValue', 'loanAmount', 'years'];
 const PERCENT = ['mortgageRate', 'helocRate', 'totalReturn', 'dividendYield'];
 
 function readState() {
-  const s = { mode: $('mode').value, applyRefund: $('applyRefund').checked };
+  const s = { mode: $('mode').value, applyRefund: $('applyRefund').checked, sellAtEnd: $('sellAtEnd').checked };
   for (const k of NUMERIC) s[k] = Math.max(Number($(k).value) || 0, 0);
   for (const k of PERCENT) s[k] = (Number($(k).value) || 0) / 100;
   s.amortYears = Math.max(Number($('amortYears').value) || 1, 1);
@@ -20,6 +20,7 @@ function readState() {
 function writeDefaults() {
   $('mode').value = DEFAULTS.mode;
   $('applyRefund').checked = DEFAULTS.applyRefund;
+  $('sellAtEnd').checked = DEFAULTS.sellAtEnd;
   for (const k of [...NUMERIC, 'amortYears']) $(k).value = DEFAULTS[k];
   for (const k of PERCENT) $(k).value = +(DEFAULTS[k] * 100).toFixed(2);
 }
@@ -59,6 +60,7 @@ function render() {
 
   const r = simulate(s);
   const f = r.final;
+  const payoff = mortgagePayoff(s);
   const verdict = $('verdict');
   verdict.className = `verdict ${f.netAdvantage >= 0 ? 'good' : 'bad'}`;
   verdict.textContent =
@@ -68,16 +70,21 @@ function render() {
 
   fillTable($('summary'), ['Measure', 'Value'], [
     ['Marginal tax rate on the interest deduction', pct(r.marginal)],
+    ...(smith ? [['Borrowed up front against home equity', money.format(r.upfront)]] : []),
     ['HELOC / loan rate after tax', pct(r.afterTaxCostRate, 2)],
     ['Total interest deducted', money.format(r.cumInterest)],
-    ['Total tax refunds from deductions and dividends', money.format(r.cumRefund)],
+    ['Tax refunds from interest deductions', money.format(r.cumRefundInterest)],
+    ['Tax refunds from dividends (net of tax on them)', money.format(r.cumRefundDividends)],
+    ['Total tax refunds', money.format(r.cumRefund)],
     ['Portfolio value at end', money.format(f.portfolio)],
-    ['Tax if sold in final year', money.format(f.liquidationTax)],
+    ...(s.sellAtEnd
+      ? [['Tax if sold in final year', money.format(f.liquidationTax)]]
+      : [['Yearly dividend income from the portfolio (final year)', money.format(f.dividends)]]),
     ['HELOC / loan balance', money.format(f.heloc)],
     ...(smith
       ? [
-          ['Mortgage balance (with strategy)', money.format(f.mortgageWith)],
-          ['Mortgage balance (paying it down instead)', money.format(f.mortgageWithout)],
+          ['Mortgage paid off in (with strategy)', `${payoff.payoffYears.toFixed(1)} years`],
+          [`Time removed from your ${s.amortYears}-year amortization`, `${payoff.yearsRemoved.toFixed(1)} years`],
         ]
       : []),
     ['Net advantage at end', signed(f.netAdvantage)],
