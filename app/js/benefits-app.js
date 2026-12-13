@@ -4,6 +4,7 @@ import { renderLineChart } from './chart.js';
 
 const $ = (id) => document.getElementById(id);
 const money = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 });
+const compactMoney = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', notation: 'compact', maximumFractionDigits: 1 });
 const pct = (v) => `${(v * 100).toFixed(1)}%`;
 
 function readState() {
@@ -102,7 +103,7 @@ function drawChart(s) {
     percent: false,
     xLabel: 'Family net income',
     xFormat: (x) => `$${Math.round(x / 1000)}k`,
-    yFormat: (y) => money.format(y),
+    yFormat: (y) => compactMoney.format(y),
   });
   $('legend').replaceChildren(
     ...series.map((x) => {
