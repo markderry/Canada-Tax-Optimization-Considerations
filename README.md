@@ -13,3 +13,4 @@ Reference notes for understanding and reducing personal income tax in Canada.
 5. [FHSA (First Home Savings Account)](docs/05-fhsa.md)
 6. [Using debt to minimize tax](docs/06-debt-strategies.md)
 7. [Account comparison and ordering](docs/07-account-comparison.md)
+8. [Other strategies for reducing income tax](docs/08-other-strategies.md)
