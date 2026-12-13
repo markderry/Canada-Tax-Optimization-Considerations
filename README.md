@@ -17,3 +17,13 @@ Reference notes for understanding and reducing personal income tax in Canada.
 | 7 | [Account comparison and ordering](docs/07-account-comparison.md) | Registered vs. non-registered, priority order, asset location |
 | 8 | [Self-employed and business owners](docs/08-self-employed-business.md) | Expenses, incorporation, salary vs. dividends |
 | 9 | [Other strategies](docs/09-other-strategies.md) | Income splitting, credits, investments, retirement, real estate, estate |
+| 10 | [Planner assumptions](docs/10-planner-assumptions.md) | How the income structure planner works and what it simplifies |
+
+## Income Structure Planner
+
+An interactive calculator in [`app/`](app) compares employee, sole proprietor and owner-managed corporation outcomes for Alberta (2026). It runs entirely in the browser and is deployed to GitHub Pages by `.github/workflows/pages.yml`.
+
+```
+npm test    # tax engine tests
+npm start   # serve the planner at http://localhost:8080
+```
