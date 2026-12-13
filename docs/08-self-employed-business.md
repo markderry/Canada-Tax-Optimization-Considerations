@@ -5,7 +5,7 @@
 ## Sole proprietors (unincorporated)
 Business income is reported on your personal return (T2125) and taxed at personal marginal rates (see [tax brackets](01-tax-brackets.md)).
 
-- **Deduct reasonable business expenses:** advertising, supplies, professional fees, software, insurance, interest and bank charges, and meals (generally only 50% of meals are deductable).
+- **Deduct reasonable business expenses:** advertising, supplies, professional fees, software, insurance, interest and bank charges, and meals and entertainment (generally only 50% is deductible; see [exceptions](#meals-and-entertainment)).
 - **Home office:** the business-use portion of rent/mortgage interest, utilities, and property tax, limited to business income, and cannot create a loss.
 - **Vehicle:** deduct the business-use percentage of costs; keep a mileage log. Capital cost allowance (CCA) limits apply to passenger vehicles.
 - **Capital cost allowance:** deduct the cost of equipment over time at prescribed rates; selling an asset above its remaining tax value can trigger recapture.
@@ -15,6 +15,19 @@ Business income is reported on your personal return (T2125) and taxed at persona
 - **RRSP room:** self-employment income creates RRSP room (18% of earned income, up to the annual maximum). See [RRSP](02-rrsp.md).
 - **GST/HST:** register once taxable supplies exceed $30,000 over four consecutive quarters; claim input tax credits on business purchases.
 - **Filing:** the return is due June 15, but any balance owing is still due April 30.
+
+## Meals and entertainment
+The deduction is generally limited to **50%** of the lesser of the amount actually paid and a reasonable amount (Income Tax Act s. 67.1). Exceptions from CRA's T2125 guidance and the Act:
+
+- **Fully deductible (100%):**
+  - Food, beverages or entertainment you provide as part of your business for compensation (for example, a restaurant or caterer).
+  - A fund-raising event mainly benefiting a registered charity.
+  - An office party or similar event open to all employees at a particular location, limited to **six events per calendar year**; further events are 50%.
+  - Meals for an employee housed at a temporary work camp built to provide meals and accommodation at a construction site, where the employee isn't expected to return home daily.
+- **80%:** food and beverages consumed by a long-haul truck driver during eligible travel.
+- **Conference fees:** if the fee includes meals and the cost isn't separately identified, a deemed $50 per day is treated as meals (50% deductible) and the rest of the fee is fully deductible.
+
+Check the current wording on the [CRA line 8523 page](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/report-business-income-expenses/completing-form-t2125/line-8523-meals-entertainment-allowable-part-only.html), since temporary measures (such as the 100% restaurant-meal deduction in 2021–2022) have been used before.
 
 ## Incorporating
 A corporation is a separate taxpayer. Active business income is taxed at corporate rates, then again in your hands when you take it out.
