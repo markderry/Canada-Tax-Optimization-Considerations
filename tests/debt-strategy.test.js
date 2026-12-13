@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { simulate, monthlyPayment, marginalRate, returnSensitivity, DEFAULTS } from '../app/js/debt-strategy.js';
+import { simulate, monthlyPayment, marginalRate, returnSensitivity, upfrontEquityLoan, mortgagePayoff, DEFAULTS } from '../app/js/debt-strategy.js';
 
 const near = (a, b, tol = 0.01) => assert.ok(Math.abs(a - b) <= tol, `${a} vs ${b}`);
 
@@ -55,4 +55,29 @@ test('reinvesting the refund beats keeping it when returns exceed the loan rate'
 test('after-tax cost of borrowing is the rate times one minus the marginal rate', () => {
   const r = simulate(DEFAULTS);
   near(r.afterTaxCostRate, DEFAULTS.helocRate * (1 - r.marginal), 1e-9);
+});
+
+test('home equity is borrowed up front within the 80% combined and 65% HELOC limits', () => {
+  assert.equal(upfrontEquityLoan(500000, 400000), 0);
+  assert.equal(upfrontEquityLoan(700000, 400000), 160000);
+  assert.equal(upfrontEquityLoan(1000000, 100000), 650000);
+  const r = simulate({ ...DEFAULTS, homeValue: 700000 });
+  assert.equal(r.upfront, 160000);
+  assert.ok(r.rows[0].heloc > 160000);
+});
+
+test('applying refunds to the mortgage shortens its payoff; without refunds it does not', () => {
+  const on = mortgagePayoff({ ...DEFAULTS, applyRefund: true });
+  assert.ok(on.yearsRemoved > 0 && on.yearsRemoved < DEFAULTS.amortYears);
+  near(on.payoffYears + on.yearsRemoved, DEFAULTS.amortYears, 1e-9);
+  const off = mortgagePayoff({ ...DEFAULTS, applyRefund: false });
+  near(off.yearsRemoved, 0, 0.01);
+});
+
+test('keeping the portfolio skips the sale tax', () => {
+  const sold = simulate({ ...DEFAULTS });
+  const kept = simulate({ ...DEFAULTS, sellAtEnd: false });
+  assert.ok(sold.final.liquidationTax > 0);
+  assert.equal(kept.final.liquidationTax, 0);
+  near(kept.final.netAdvantage - sold.final.netAdvantage, sold.final.liquidationTax, 1e-6);
 });

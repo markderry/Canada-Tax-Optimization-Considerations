@@ -6,6 +6,7 @@ export const DEFAULTS = {
   mode: 'smith', // 'smith' | 'loan'
   income: 120000, // taxable income before the strategy
   mortgage: 400000,
+  homeValue: 500000, // equity above 80% loan-to-value is borrowed up front (Smith mode)
   mortgageRate: 0.045,
   amortYears: 25,
   loanAmount: 100000, // lump-sum investment loan (loan mode)
@@ -13,6 +14,7 @@ export const DEFAULTS = {
   dividendYield: 0.03, // eligible dividends, reinvested
   totalReturn: 0.07, // dividend yield + capital growth
   years: 20,
+  sellAtEnd: true, // deduct the capital gains tax from selling the portfolio in the final year
   applyRefund: true, // use the tax refund to pay down the mortgage (Smith) or loan
 };
 
@@ -21,6 +23,14 @@ export function monthlyPayment(balance, annualRate, years) {
   const n = years * 12;
   if (balance <= 0) return 0;
   return r === 0 ? balance / n : (balance * r) / (1 - (1 + r) ** -n);
+}
+
+const MAX_COMBINED_LTV = 0.8;
+const MAX_HELOC_LTV = 0.65;
+
+/** Credit available against existing equity: combined debt <= 80% of value, HELOC alone <= 65%. */
+export function upfrontEquityLoan(homeValue, mortgage) {
+  return Math.max(Math.min(homeValue * MAX_COMBINED_LTV - mortgage, homeValue * MAX_HELOC_LTV), 0);
 }
 
 export function marginalRate(income) {
@@ -33,6 +43,23 @@ function liquidationTax(income, value, basis) {
   return personalTax({ income: income + gain / 2 }).total - personalTax({ income }).total;
 }
 
+/** Years until the mortgage is gone with the strategy (refunds applied to it), versus the scheduled amortization. */
+export function mortgagePayoff(input = {}) {
+  const p = { ...DEFAULTS, ...input };
+  if (p.mode !== 'smith' || p.mortgage <= 0) return { payoffYears: 0, yearsRemoved: 0 };
+  const horizon = Math.min(Math.ceil(p.amortYears), 40);
+  const rows = simulate({ ...p, years: horizon }).rows;
+  let prev = p.mortgage;
+  for (const row of rows) {
+    if (row.mortgageWith <= 0.5) {
+      const payoffYears = row.year - 1 + prev / (prev - row.mortgageWith);
+      return { payoffYears, yearsRemoved: Math.max(p.amortYears - payoffYears, 0) };
+    }
+    prev = row.mortgageWith;
+  }
+  return { payoffYears: p.amortYears, yearsRemoved: 0 };
+}
+
 export function simulate(input = {}) {
   const p = { ...DEFAULTS, ...input };
   const smith = p.mode === 'smith';
@@ -41,14 +68,17 @@ export function simulate(input = {}) {
 
   let mortB = smith ? p.mortgage : 0; // mortgage with the strategy
   let mortA = smith ? p.mortgage : 0; // mortgage if all spare cash just pays it down
-  let heloc = smith ? 0 : p.loanAmount;
-  let value = smith ? 0 : p.loanAmount;
+  const upfront = smith ? upfrontEquityLoan(p.homeValue, p.mortgage) : 0;
+  let heloc = smith ? upfront : p.loanAmount;
+  let value = smith ? upfront : p.loanAmount;
   let basis = value;
   let cumOop = 0; // out-of-pocket cash (loan mode)
   let surplusA = 0; // cash the no-strategy path saves after its mortgage is paid off
   let cashKept = 0; // refunds not reinvested
   let cumInterest = 0;
   let cumRefund = 0;
+  let cumRefundInterest = 0;
+  let cumRefundDividends = 0;
   const payment = monthlyPayment(smith ? p.mortgage : 0, p.mortgageRate, p.amortYears);
   const rows = [];
 
@@ -90,10 +120,13 @@ export function simulate(input = {}) {
       eligibleDividends: dividends,
     }).total;
     const benefit = baseTax - withTax; // >0 refund, <0 extra tax bill
+    const interestBenefit = baseTax - personalTax({ income: p.income - interestYear }).total;
     cumInterest += interestYear;
 
     if (benefit >= 0) {
       cumRefund += benefit;
+      cumRefundInterest += interestBenefit;
+      cumRefundDividends += benefit - interestBenefit;
       if (!p.applyRefund) {
         cashKept += benefit;
       } else if (smith) {
@@ -110,7 +143,7 @@ export function simulate(input = {}) {
     }
     if (!smith) cumOop += oopYear;
 
-    const liqTax = liquidationTax(p.income, value, basis);
+    const liqTax = p.sellAtEnd ? liquidationTax(p.income, value, basis) : 0;
     const portfolioAfterTax = value - liqTax;
     const netAdvantage =
       portfolioAfterTax - heloc - mortB + mortA + cashKept - surplusA - (smith ? 0 : cumOop);
@@ -137,8 +170,11 @@ export function simulate(input = {}) {
     params: p,
     rows,
     final: last,
+    upfront,
     cumInterest,
     cumRefund,
+    cumRefundInterest,
+    cumRefundDividends,
     marginal,
     afterTaxCostRate: p.helocRate * (1 - marginal),
   };
